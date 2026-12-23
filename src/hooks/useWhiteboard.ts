@@ -34,9 +34,8 @@ const downloadCanvas = (canvas: HTMLCanvasElement) => {
 };
 
 export const useWhiteboard = () => {
-    const [state, setState] = useState<WhiteboardState>(
-        getDefaultWhiteboardState()
-    );
+    const [initialState] = useState(getDefaultWhiteboardState);
+    const [state, setState] = useState<WhiteboardState>(initialState);
     const [activeTool, setActiveTool] = useState<Tool>("select");
     const [isDrawing, setIsDrawing] = useState(false);
     const [currentElement, setCurrentElement] =
@@ -73,8 +72,11 @@ export const useWhiteboard = () => {
 
     // Save state to localStorage whenever it changes
     useEffect(() => {
+        // Saving the untouched default would wipe the stored board before
+        // StrictMode's second run of the load effect reads it.
+        if (state === initialState) return;
         saveWhiteboardState(state);
-    }, [state]);
+    }, [state, initialState]);
 
     const addElement = useCallback(
         (element: WhiteboardElement, saveHistory = true) => {
