@@ -16,10 +16,26 @@ import {
     getDefaultWhiteboardState,
 } from "@/utils/storage";
 
+const downloadCanvas = (canvas: HTMLCanvasElement) => {
+    canvas.toBlob((blob) => {
+        if (blob) {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `whiteboard-${
+                new Date().toISOString().split("T")[0]
+            }.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    }, "image/png");
+};
+
 export const useWhiteboard = () => {
-    const [state, setState] = useState<WhiteboardState>(
-        getDefaultWhiteboardState()
-    );
+    const [initialState] = useState(getDefaultWhiteboardState);
+    const [state, setState] = useState<WhiteboardState>(initialState);
     const [activeTool, setActiveTool] = useState<Tool>("select");
     const [isDrawing, setIsDrawing] = useState(false);
     const [currentElement, setCurrentElement] =
@@ -56,8 +72,11 @@ export const useWhiteboard = () => {
 
     // Save state to localStorage whenever it changes
     useEffect(() => {
+        // Saving the untouched default would wipe the stored board before
+        // StrictMode's second run of the load effect reads it.
+        if (state === initialState) return;
         saveWhiteboardState(state);
-    }, [state]);
+    }, [state, initialState]);
 
     const addElement = useCallback(
         (element: WhiteboardElement, saveHistory = true) => {
@@ -629,23 +648,6 @@ export const useWhiteboard = () => {
         },
         [state.elements]
     );
-
-    const downloadCanvas = (canvas: HTMLCanvasElement) => {
-        canvas.toBlob((blob) => {
-            if (blob) {
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement("a");
-                link.href = url;
-                link.download = `whiteboard-${
-                    new Date().toISOString().split("T")[0]
-                }.png`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
-            }
-        }, "image/png");
-    };
 
     // Take a screenshot for AI chat (returns base64 data URL)
     const takeScreenshot = useCallback(

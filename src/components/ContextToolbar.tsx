@@ -71,11 +71,11 @@ export const ContextToolbar = ({
                         icon={ICONS.TEXT_SIZE}
                         label="Font Size"
                         size={16}
-                        className="w-8 h-8 pointer-events-none"
+                        className="w-8! h-8! pointer-events-none"
                         tooltipDirection="down"
                     />
                     <select
-                        className="px-2 py-1 rounded bg-white/20 backdrop-blur-sm border border-white/20 text-sm"
+                        className="px-2 py-1 rounded-sm bg-white/20 backdrop-blur-xs border border-white/20 text-sm"
                         value={currentFontSize}
                         onChange={(e) => {
                             const newFontSize = parseInt(e.target.value);
@@ -178,7 +178,7 @@ export const ContextToolbar = ({
                         icon={ICONS.COLOR_PALETTE}
                         label="Font Color"
                         size={16}
-                        className="w-8 h-8 pointer-events-none"
+                        className="w-8! h-8! pointer-events-none"
                         tooltipDirection="down"
                     />
                     <input
@@ -196,7 +196,7 @@ export const ContextToolbar = ({
                                 onUpdateCurrentStyles({ color: newColor });
                             }
                         }}
-                        className="w-8 h-8 rounded border border-white/20 cursor-pointer"
+                        className="w-8 h-8 rounded-sm border border-white/20 bg-[buttonface] cursor-pointer"
                         title="Font Color"
                     />
                 </div>
@@ -231,11 +231,11 @@ export const ContextToolbar = ({
                         icon={ICONS.LINE_WEIGHT}
                         label="Line Weight"
                         size={16}
-                        className="w-8 h-8 pointer-events-none"
+                        className="w-8! h-8! pointer-events-none"
                         tooltipDirection="down"
                     />
                     <select
-                        className="px-2 py-1 rounded bg-white/20 backdrop-blur-sm border border-white/20 text-sm"
+                        className="px-2 py-1 rounded-sm bg-white/20 backdrop-blur-xs border border-white/20 text-sm"
                         value={currentStrokeWidth}
                         onChange={(e) => {
                             const newStrokeWidth = parseInt(e.target.value);
@@ -272,7 +272,7 @@ export const ContextToolbar = ({
                         icon={ICONS.COLOR_PALETTE}
                         label="Line Color"
                         size={16}
-                        className="w-8 h-8 pointer-events-none"
+                        className="w-8! h-8! pointer-events-none"
                         tooltipDirection="down"
                     />
                     <input
@@ -290,7 +290,7 @@ export const ContextToolbar = ({
                                 onUpdateCurrentStyles({ lineColor: newColor });
                             }
                         }}
-                        className="w-8 h-8 rounded border border-white/20 cursor-pointer"
+                        className="w-8 h-8 rounded-sm border border-white/20 bg-[buttonface] cursor-pointer"
                         title="Line Color"
                     />
                 </div>

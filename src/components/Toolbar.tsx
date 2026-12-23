@@ -24,13 +24,15 @@ export const Toolbar = ({
     onOverflowMenuToggle,
 }: ToolbarProps) => {
     const [isCollapsed, setIsCollapsed] = useState(false);
-    const [collapsedPosition, setCollapsedPosition] = useState<
+    const [storedPosition, setCollapsedPosition] = useState<
         | "bottom-center"
         | "bottom-left"
         | "bottom-right"
         | "top-left"
         | "top-right"
-    >("bottom-left");
+        | null
+    >(null);
+    const collapsedPosition = storedPosition ?? "bottom-left";
     const [isDragging, setIsDragging] = useState(false);
     const [hasDragged, setHasDragged] = useState(false);
 
@@ -68,10 +70,11 @@ export const Toolbar = ({
 
     // Save collapsed position to localStorage whenever it changes
     useEffect(() => {
+        if (!storedPosition) return;
         try {
             localStorage.setItem(
                 "toolbar-collapsed-position",
-                collapsedPosition
+                storedPosition
             );
         } catch (error) {
             console.warn(
@@ -79,7 +82,7 @@ export const Toolbar = ({
                 error
             );
         }
-    }, [collapsedPosition]);
+    }, [storedPosition]);
 
     // Listen for M key to toggle toolbar
     useEffect(() => {

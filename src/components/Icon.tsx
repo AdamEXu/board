@@ -53,7 +53,7 @@ export const Icon = ({
                 style={{ width: size, height: size }}
             >
                 <div
-                    className="bg-current opacity-20 rounded"
+                    className="bg-current opacity-20 rounded-sm"
                     style={{ width: size * 0.8, height: size * 0.8 }}
                 />
             </div>
@@ -67,7 +67,7 @@ export const Icon = ({
                 style={{ width: size, height: size }}
             >
                 <div
-                    className="bg-current opacity-30 rounded"
+                    className="bg-current opacity-30 rounded-sm"
                     style={{ width: size * 0.6, height: size * 0.6 }}
                 />
             </div>
@@ -116,7 +116,7 @@ const KeyboardShortcut = ({ keys }: { keys: string[] }) => {
             {keys.map((key, index) => (
                 <span
                     key={index}
-                    className="inline-block px-1.5 py-0.5 text-xs font-mono bg-gray-800 text-white rounded border border-gray-600 shadow-sm min-w-[20px] text-center"
+                    className="inline-block px-1.5 py-0.5 text-xs font-mono bg-gray-800 text-white rounded-sm border border-gray-600 shadow-xs min-w-[20px] text-center"
                 >
                     {key}
                 </span>
@@ -203,7 +203,7 @@ export const IconButton = ({
                 transition-all duration-200 ease-out
                 transform-gpu
                 hover:scale-105 active:scale-95
-                focus:outline-none focus:ring-2 focus:ring-blue-500/50
+                focus:outline-hidden focus:ring-2 focus:ring-blue-500/50
                 ${
                     active
                         ? "bg-white/30 text-gray-900 shadow-lg"
