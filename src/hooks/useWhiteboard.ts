@@ -16,6 +16,23 @@ import {
     getDefaultWhiteboardState,
 } from "@/utils/storage";
 
+const downloadCanvas = (canvas: HTMLCanvasElement) => {
+    canvas.toBlob((blob) => {
+        if (blob) {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `whiteboard-${
+                new Date().toISOString().split("T")[0]
+            }.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    }, "image/png");
+};
+
 export const useWhiteboard = () => {
     const [state, setState] = useState<WhiteboardState>(
         getDefaultWhiteboardState()
@@ -629,23 +646,6 @@ export const useWhiteboard = () => {
         },
         [state.elements]
     );
-
-    const downloadCanvas = (canvas: HTMLCanvasElement) => {
-        canvas.toBlob((blob) => {
-            if (blob) {
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement("a");
-                link.href = url;
-                link.download = `whiteboard-${
-                    new Date().toISOString().split("T")[0]
-                }.png`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
-            }
-        }, "image/png");
-    };
 
     // Take a screenshot for AI chat (returns base64 data URL)
     const takeScreenshot = useCallback(
