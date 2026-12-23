@@ -64,7 +64,7 @@ export const SettingsPopup = ({
     return (
         <>
             {/* Backdrop */}
-            <div className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40" />
+            <div className="fixed inset-0 bg-black/20 backdrop-blur-xs z-40" />
             
             {/* Settings Popup */}
             <div className="fixed inset-0 flex items-center justify-center z-50 p-4">
@@ -92,7 +92,7 @@ export const SettingsPopup = ({
 
                     {/* Grid Settings Section */}
                     <div className="space-y-4">
-                        <h3 className="text-lg font-medium text-gray-700 mb-3">Grid & Snapping</h3>
+                        <h3 className="text-lg font-medium text-gray-700 mb-4">Grid & Snapping</h3>
                         
                         {/* Show Grid Toggle */}
                         <div className="flex items-center justify-between p-3 rounded-xl bg-white/20 hover:bg-white/30 transition-all duration-150">
